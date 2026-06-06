@@ -1,0 +1,28 @@
+name: Java CI con Maven
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # Descarga el código del repositorio en el servidor virtual de GitHub
+    - name: Checkout de código
+      uses: actions/checkout@v4
+
+    # Configura el entorno virtual con Java 17 para evitar problemas de versión
+    - name: Configurar Java 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    # Ejecuta de forma unificada la compilación, las 7 pruebas y la auditoría de JaCoCo
+    - name: Ejecutar Pruebas Automatizadas con Maven
+      run: mvn clean verify

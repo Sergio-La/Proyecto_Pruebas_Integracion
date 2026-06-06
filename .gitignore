@@ -1,0 +1,25 @@
+# Archivos de compilación y carpetas de destino
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+logs/
+
+# Archivos de configuración de IDEs (importantes para evitar peso innecesario)
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.metadata/
+
+# Logs de error de la JVM
+hs_err_pid*
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
